@@ -46,8 +46,7 @@ int main(int argc, char *argv[]) {
 	}
 
 	Pop pop;
-	size_t n = 150;
-	pop_init(&pop, n);
+	pop_init(&pop, (size_t)DIM);
 	pop_set(&pop);
 
 	const Uint64 freq = SDL_GetPerformanceFrequency();
@@ -113,7 +112,7 @@ int main(int argc, char *argv[]) {
 
 		char hud[128];
 		snprintf(hud, sizeof hud, "%s | step %lu | %.2gx (%d FPS) | SPAZIO=pausa UP/DOWN=velocita | POP = %ld",
-		         paused ? "PAUSA" : "RUN", steps, speed, (int)(SIM_HZ * speed), n);
+		         paused ? "PAUSA" : "RUN", steps, speed, (int)(SIM_HZ * speed), (size_t)DIM);
 		draw_text(ren, font, hud, padding + 10, padding + 10, 18,
 		          (SDL_Color){180, 255, 190, 255});
 

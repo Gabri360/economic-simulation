@@ -11,9 +11,11 @@
 #define HEIGHT (int)(WIDTH*1080/1920)
 #define padding 20
 
+#define DIM 200
+
 #define FRT_SCALE 0.1
-#define SKILL_SCALE 0.1
-#define MONEY_SCALE 0.0
+#define SKILL_SCALE 0.2
+#define MONEY_SCALE 0.1
 #define EXCHANGE_RATE 0.5
 
 

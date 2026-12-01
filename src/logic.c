@@ -63,8 +63,6 @@ void pop_set(Pop *p)
 		p->phase_x[i] = uniform() * 2.0 * M_PI;
 		p->phase_y[i] = uniform() * 2.0 * M_PI;
 
-		/* stato iniziale coerente con la formula usata da step():
-		   senza questo, il primo step sposta tutti i punti di POS_NOISE. */
 		double nx = p->x0[i] + POS_NOISE * sin(p->phase_x[i]);
 		double ny = p->y0[i] + POS_NOISE * sin(p->phase_y[i]);
 		p->x[i] = nx < 0.0 ? 0.0 : (nx > 1.0 ? 1.0 : nx);
@@ -151,7 +149,6 @@ void step(Pop *p)
 		return;
 	}
 
-	/* la fluttuazione e' una proprieta' del ricevente, come nel modello originale */
 	for(size_t i=0;i<p->n;i++) frt[i] = uniform() * FRT_SCALE;
 
 	for(size_t j=0;j<p->n;j++) {
@@ -159,10 +156,9 @@ void step(Pop *p)
 		for(size_t i=0;i<p->n;i++) {
 			if (i == j) continue;
 
-			/* money[j]*skill[i] + money[j]*frt + money[i]*MONEY_SCALE */
 			double weight = cp.money[j] * cp.skill[i] * SKILL_SCALE
 			              + cp.money[j] * frt[i]
-							 + cp.money[i] * MONEY_SCALE;
+				          + cp.money[i] * MONEY_SCALE;
 			w[i] = weight > 0.0 ? weight : 0.0;
 			W += w[i];
 		}
